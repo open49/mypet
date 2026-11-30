@@ -1,0 +1,2 @@
+import {contextBridge,ipcRenderer} from 'electron';
+contextBridge.exposeInMainWorld('pet',{menu:()=>ipcRenderer.send('pet:menu'),start:()=>ipcRenderer.send('pet:drag-start'),move:()=>ipcRenderer.send('pet:drag-move'),end:(moved:boolean)=>ipcRenderer.send('pet:drag-end',moved),onState:(fn:(s:{mode:string;direction:number})=>void)=>{const listener=(_:unknown,s:{mode:string;direction:number})=>fn(s);ipcRenderer.on('pet:state',listener);return ()=>ipcRenderer.removeListener('pet:state',listener);}});
